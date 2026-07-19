@@ -84,7 +84,7 @@ pkgs.writeShellScriptBin "gh2cb" ''
       "$git" remote add codeberg "git@codeberg.org:$CODEBERG_USER/$repo.git"
 
       if ! GIT_SSH_COMMAND="ssh -i $CODEBERG_SSH_KEY -o IdentitiesOnly=yes" \
-           "$git" push --tag codeberg; then
+           "$git" push --mirror codeberg; then
           echo "WARNING: Push failed for $repo" >&2
       else
           echo "Successfully mirrored $repo to Codeberg"
